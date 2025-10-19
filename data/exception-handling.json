@@ -1,0 +1,8 @@
+[
+  {
+    "id": 1,
+    "title": "1. Write a Java program that throws an exception and catch it using a try-catch block.",
+    "code": "class a {\n    public static void main(String[] args) {\n        try {\n            String a = args[0];\n            System.out.println(a);\n        } catch (java.lang.ArrayIndexOutOfBoundsException e) {\n            System.out.println(e);\n        }\n    }\n}",
+    "output": "javac first.java\njava a 12\n12"
+  }
+]

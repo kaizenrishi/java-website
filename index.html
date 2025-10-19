@@ -1,18 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Java Program Solutions</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Java Programming - Topics</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header>
-    <h1>Java Program Solutions</h1>
-  </header>
+    <header>
+        <h1>CORE JAVA PROGRAMMING - Topics</h1>
+    </header>
 
-  <main id="questions-container"></main>
+    <main class="topics-container">
+        <button onclick="openTopic('basic-programming')">BASIC PROGRAMMING CONSTRUCTS</button>
+        <button onclick="openTopic('data-conversion')">DATA CONVERSION</button>
+        <button onclick="openTopic('exception-handling')">EXCEPTION HANDLING</button>
+        <button onclick="openTopic('functions')">FUNCTIONS</button>
+        <button onclick="openTopic('oop')">OBJECT ORIENTED PROGRAMMING</button>
+        <button onclick="openTopic('multithreading')">MULTITHREADING</button>
+        <!-- Add more topics here -->
+    </main>
 
-  <script src="script.js"></script>
+    <script>
+        function openTopic(topic) {
+            window.location.href = `questions.html?topic=${topic}`;
+        }
+    </script>
 </body>
+
 </html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Questions</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .code-block, .output-block, .show-output {
+      display: none;
+      margin-top: 10px;
+    }
+    button {
+      cursor: pointer;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="topic-title"></h1>
+    <a href="index.html" class="back-btn">← Back to Topics</a>
+  </header>
+
+  <main id="questions-container"></main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const topic = params.get("topic");
+    document.getElementById("topic-title").textContent = topic.replace("-", " ").toUpperCase();
+
+    fetch(`./data/${topic}.json`)
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById("questions-container");
+
+        data.forEach(q => {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          card.innerHTML = `
+            <h3>${q.title}</h3>
+            <button class="show-code">Show Code</button>
+            <pre class="code-block"><code>${q.code}</code></pre>
+            <button class="show-output">Show Output</button>
+            <pre class="output-block"><code>${q.output}</code></pre>
+          `;
+
+          const codeBlock = card.querySelector(".code-block");
+          const outputBlock = card.querySelector(".output-block");
+          const showCodeBtn = card.querySelector(".show-code");
+          const showOutputBtn = card.querySelector(".show-output");
+
+          // Initially hide output button
+          showOutputBtn.style.display = "none";
+
+          // Toggle code + output visibility
+          showCodeBtn.addEventListener("click", () => {
+            if (codeBlock.style.display === "block") {
+              // Hide code and output
+              codeBlock.style.display = "none";
+              outputBlock.style.display = "none";
+              showOutputBtn.style.display = "none";
+              showCodeBtn.textContent = "Show Code";
+            } else {
+              // Show code and Show Output button
+              codeBlock.style.display = "block";
+              showOutputBtn.style.display = "inline-block";
+              showCodeBtn.textContent = "Hide Code";
+            }
+          });
+
+          // Toggle output
+          showOutputBtn.addEventListener("click", () => {
+            if (outputBlock.style.display === "block") {
+              outputBlock.style.display = "none";
+            } else {
+              outputBlock.style.display = "block";
+            }
+          });
+
+          container.appendChild(card);
+        });
+      })
+      .catch(err => {
+        document.getElementById("questions-container").innerHTML = `<p style="text-align:center;">No data found for this topic.</p>`;
+      });
+  </script>
+</body>
+</html>

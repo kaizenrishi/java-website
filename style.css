@@ -26,7 +26,7 @@ h1 {
   border-radius: 10px;
   padding: 20px;
   margin-bottom: 20px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 button {
@@ -51,3 +51,29 @@ pre {
   overflow-x: auto;
   display: none;
 }
+
+.topics-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.topics-container button {
+  background-color: #f4a300;
+  color: #000;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.topics-container button:hover {
+  background-color: #d88a00;
+  color: #fff;
+}
+
+
