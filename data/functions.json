@@ -1,0 +1,80 @@
+[
+{
+"id": 1,
+"title": "1. Write a Java method to find the smallest number among three numbers.",
+"code": "class Smallest\n{\n\tint smallNumber(int x,int y,int z)\n\t{\n\t\tif(x<y && x<z)\n\t\t\treturn x;\n\t\telse if(y<x && y<z)\n\t\t\treturn y;\n\t\telse if(z<x && z<y)\n\t\t\treturn z;\n\t\telse\n\t\t\treturn x;\n\t}\n}\n\nclass Main\n{\n\tpublic static void main(String st[])\n\t{\n\t\tString a,b,c;\n\t\tint x,y,z,ans=0;\n\t\tjava.io.InputStreamReader isr=new java.io.InputStreamReader(System.in);\n\t\tjava.io.BufferedReader br=new java.io.BufferedReader(isr);\n\t\t\n\t\ttry\n\t\t{\n\t\t\tSystem.out.print("Enter first number : ");\n\t\t\ta=br.readLine();\n\t\t\tx=Integer.parseInt(a);\n\t\t\t\n\t\t\tSystem.out.print("Enter second number : ");\n\t\t\tb=br.readLine();\n\t\t\ty=Integer.parseInt(b);\n\t\t\t\n\t\t\tSystem.out.print("Enter third number : ");\n\t\t\tc=br.readLine();\n\t\t\tz=Integer.parseInt(c);\n\t\t\t\n\t\t\tSmallest s=new Smallest();\n\t\t\tans=s.smallNumber(x,y,z);\n\t\t}\n\t\tcatch(java.io.IOException e)\n\t\t{\n\t\t\tSystem.out.println(e);\n\t\t}\n\t\tcatch(NumberFormatException e)\n\t\t{\n\t\t\tSystem.out.println(e);\n\t\t}\n\t\t\n\t\tSystem.out.println("Smallest number is : "+ans);\n\t}\n}",
+"output": "Enter first number : 10\nEnter second number : -10\nEnter third number : 20\nSmallest number is : -10"
+},
+{
+"id": 2,
+"title": "2. Write a Java method to compute the average of three numbers.",
+"code": "class Average\n{\n\tfloat averageNumber(int x,int y,int z)\n\t{\n\t\treturn (x+y+z)/3.00f;\n\t}\n}\n\nclass Main\n{\n\tpublic static void main(String st[])\n\t{\n\t\tString a,b,c;\n\t\tint x,y,z;\n\t\tfloat ans=0;\n\t\tjava.io.InputStreamReader isr=new java.io.InputStreamReader(System.in);\n\t\tjava.io.BufferedReader br=new java.io.BufferedReader(isr);\n\t\t\n\t\ttry\n\t\t{\n\t\t\tSystem.out.print("Enter first number : ");\n\t\t\ta=br.readLine();\n\t\t\tx=Integer.parseInt(a);\n\t\t\t\n\t\t\tSystem.out.print("Enter second number : ");\n\t\t\tb=br.readLine();\n\t\t\ty=Integer.parseInt(b);\n\t\t\t\n\t\t\tSystem.out.print("Enter third number : ");\n\t\t\tc=br.readLine();\n\t\t\tz=Integer.parseInt(c);\n\t\t\t\n\t\t\tAverage avg=new Average();\n\t\t\tans=avg.averageNumber(x,y,z);\n\t\t}\n\t\tcatch(java.io.IOException e)\n\t\t{\n\t\t\tSystem.out.println(e);\n\t\t}\n\t\tcatch(NumberFormatException e)\n\t\t{\n\t\t\tSystem.out.println(e);\n\t\t}\n\t\t\n\t\tSystem.out.println("Average of 3 numbers : "+ans);\n\t}\n}",
+"output": "Enter first number : 10\nEnter second number : 15\nEnter third number : 10\nAverage of 3 numbers : 11.666667"
+},
+{
+"id": 3,
+"title": "3. Write a Java method to display the middle character of a string.",
+"code": "class Middle\n{\n\tchar middleChar(String s,int l)\n\t{\n\t\tchar c=' ';\n\t\tfor(int i=0;i<l;i++)\n\t\t{\n\t\t\tc=s.charAt(i);\n\t\t}\n\t\treturn c;\n\t}\n}\n\nclass Main\n{\n\tpublic static void main(String st[])\n\t{\n\t\tString a;\n\t\tint c,len;\n\t\t\n\t\tjava.io.InputStreamReader isr=new java.io.InputStreamReader(System.in);\n\t\tjava.io.BufferedReader br=new java.io.BufferedReader(isr);\n\t\t\n\t\ttry\n\t\t{\n\t\t\tSystem.out.print("Enter a string : ");\n\t\t\ta=br.readLine();\n\t\t\t\n\t\t\tlen=a.length();\n\t\t\t\n\t\t\tMiddle m=new Middle();\n\t\t\t\n\t\t\tif(len%2==0)\n\t\t\t{\n\t\t\t\tSystem.out.println("String has even length");\n\t\t\t\tc=len/2;\n\t\t\t\tSystem.out.println("Middle character of string is : "+m.middleChar(a,c));\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tSystem.out.println("String has odd length");\n\t\t\t\tc=len/2;\n\t\t\t\tSystem.out.println("First Middle character of string is : "+m.middleChar(a,c));\n\t\t\t\tSystem.out.println("Second Middle character of string is : "+m.middleChar(a,c+1));\n\t\t\t}\n\t\t}\n\t\tcatch(java.io.IOException e)\n\t\t{\n\t\t\tSystem.out.println(e);\n\t\t}\n\t\tcatch(NumberFormatException e)\n\t\t{\n\t\t\tSystem.out.println(e);\n\t\t}\n\t}\n}",
+"output": "Enter a string : abcd\nString has even length\nMiddle character of string is : b"
+},
+{
+"id": 4,
+"title": "4. Write a Java method to count all the words in a string.",
+"code": "class Count\n{\n\tint wordCount(String s)\n\t{\n\t\tint x=0;\n\t\tfor(int i=0;i<s.length();i++)\n\t\t{\n\t\t\tif(s.charAt(i)=='.' || s.charAt(i)==',' || s.charAt(i)==' ')\n\t\t\t{\n\t\t\t\tx++;\n\t\t\t}\n\t\t}\n\t\treturn x+1;\n\t}\n}\n\nclass Main\n{\n\tpublic static void main(String s[])\n\t{\n\t\tString a;\n\t\t\n\t\tjava.io.InputStreamReader isr=new java.io.InputStreamReader(System.in);\n\t\tjava.io.BufferedReader br=new java.io.BufferedReader(isr);\n\t\t\n\t\ttry\n\t\t{\n\t\t\tSystem.out.print("Enter a string : ");\n\t\t\ta=br.readLine();\n\t\t\t\n\t\t\tCount c=new Count();\n\t\t\t\n\t\t\tSystem.out.println("Total number of words in given string : "+c.wordCount(a));\n\t\t}\n\t\tcatch(java.io.IOException e)\n\t\t{\n\t\t\tSystem.out.println(e);\n\t\t}\n\t}\n}",
+"output": "Enter a string : abc def,ghi.jkl m\nTotal number of words in given string : 5"
+},
+{
+"id": 5,
+"title": "5. Write a Java method to compute the future investment value at a given interest rate for a specified number of years.",
+"code": "class Interest\n{\n\tdouble simpleInterest(int p,int r,int t)\n\t{\n\t\treturn (prt)/100;\n\t}\n}\n\nclass Main\n{\n\tpublic static void main(String s[])\n\t{\n\t\tString a;\n\t\tint p,r,t;\n\t\t\n\t\tjava.io.InputStreamReader isr=new java.io.InputStreamReader(System.in);\n\t\tjava.io.BufferedReader br=new java.io.BufferedReader(isr);\n\t\t\n\t\ttry\n\t\t{\n\t\t\tSystem.out.print("Enter the principle amount : ");\n\t\t\ta=br.readLine();\n\t\t\tp=Integer.parseInt(a);\n\t\t\t\n\t\t\tSystem.out.print("Enter the rate of interest : ");\n\t\t\ta=br.readLine();\n\t\t\tr=Integer.parseInt(a);\n\t\t\t\n\t\t\tSystem.out.print("Enter the time period : ");\n\t\t\ta=br.readLine();\n\t\t\tt=Integer.parseInt(a);\n\t\t\t\n\t\t\tInterest i=new Interest();\n\t\t\t\n\t\t\tSystem.out.println("Total interest : "+i.simpleInterest(p,r,t));\n\t\t}\n\t\tcatch(java.io.IOException e)\n\t\t{\n\t\t\tSystem.out.println(e);\n\t\t}\n\t}\n}",
+"output": "Enter the principle amount : 1000\nEnter the rate of interest : 7\nEnter the time period : 2\nTotal interest : 140.0"
+},
+{
+"id": 6,
+"title": "6. Write a Java method to print characters between two characters",
+"code": "class Print\n{\n\tvoid printchar(char x,char y)\n\t{\n\t\tint a=(int)x,b=(int)y;\n\t\tchar c;\n\t\tfor(int i=a;i<=b;i++)\n\t\t{   c=(char)i;\n\t\t\tSystem.out.println(c);\n\t\t}\n\t}\n}\n\nclass Main\n{\n\tpublic static void main(String st[])\n\t{\n\t\tString a;\n\t\tchar x,y;\n\t\tjava.io.InputStreamReader isr=new java.io.InputStreamReader(System.in);\n\t\tjava.io.BufferedReader br=new java.io.BufferedReader(isr);\n\t\tPrint p=new Print();\n\t\t\n\t\ttry\n\t\t{\n\t\t\tSystem.out.print("Enter first character : ");\n\t\t\ta=br.readLine();\n\t\t\tx=a.charAt(0);\n\t\t\t\n\t\t\tSystem.out.print("Enter last character : ");\n\t\t\ta=br.readLine();\n\t\t\ty=a.charAt(0);\n\t\t\t\n\t\t\tp.printchar(x,y);\n\t\t}\n\t\tcatch(java.io.IOException e)\n\t\t{\n\t\t\tSystem.out.println(e);\n\t\t}\n\t}\n}",
+"output": "Enter first character : a\nEnter last character : p\na\nb\nc\nd\ne\nf\ng\nh\ni\nj\nk\nl\nm\nn\no\np"
+},
+{
+"id": 7,
+"title": "7. Write a Java method to check whether a string is a valid password.",
+"code": "class Check\n{\n\tString checkPass(String s)\n\t{\n\t\tint len=s.length(),upper=0,lower=0,digit=0,special=0;\n\t\tif(len<8)\n\t\t{\n\t\t\treturn "Not a valid password";\n\t\t}\n\t\telse\n\t\t{\n\t\t\tfor(int i=0;i<len;i++)\n\t\t\t{\t\n\t\t\t\tif(s.charAt(i)>='A' && s.charAt(i)<='Z')\n\t\t\t\t{\n\t\t\t\t\tupper++;\n\t\t\t\t}\n\t\t\t\telse if(s.charAt(i)>='a' && s.charAt(i)<='z')\n\t\t\t\t{\n\t\t\t\t\tlower++;\n\t\t\t\t}\n\t\t\t\telse if(s.charAt(i)>='0' && s.charAt(i)<='9')\n\t\t\t\t{\n\t\t\t\t\tdigit++;\n\t\t\t\t}\n\t\t\t\telse\n\t\t\t\t{\n\t\t\t\t\tspecial++;\n\t\t\t\t}\n\t\t\t}\n\t\t\t\n\t\t\tif(upper>=1 && lower>=1 && digit>=1 && special>=1)\n\t\t\t{\n\t\t\t\treturn "A valid password";\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\treturn "Not a valid password";\n\t\t\t}\n\t\t}\n\t}\n}\n\nclass Main\n{\n\tpublic static void main(String s[]) throws java.io.IOException\n\t{\n\t\tString a;\n\t\t\n\t\tjava.io.InputStreamReader isr=new java.io.InputStreamReader(System.in);\n\t\tjava.io.BufferedReader br=new java.io.BufferedReader(isr);\n\t\t\n\t\tSystem.out.println("A password should have : \n1. atleast 8 character \n2. atleast 1 uppercase \n3. atleast 1 lowercase \n4. atleast 1 digit \n5. atleast 1 special character");\n\t\tSystem.out.print("Enter the password : ");\n\t\ta=br.readLine();\n\t\t\n\t\tCheck c=new Check();\n\t\tSystem.out.println(c.checkPass(a));\n\t}\n}",
+"output": "A password should have :\n1. atleast 8 character\n2. atleast 1 uppercase\n3. atleast 1 lowercase\n4. atleast 1 digit\n5. atleast 1 special character\nEnter the password : Abcd@123\nA valid password"
+},
+{
+"id": 8,
+"title": "8. Write a Java method to display the current date and time.",
+"code": "import java.util.Date;\n\nclass Current\n{\n\tString currentDate()\n\t{\n\t\tDate d=new Date();\n\t\treturn (d.getDate())+" : "+(d.getMonth()+1)+" : "+(d.getYear()+1900);\n\t}\n\tString currentTime()\n\t{\n\t\tDate d=new Date();\n\t\treturn d.getHours()+" hours "+d.getMinutes()+" minutes "+d.getSeconds()+" seconds";\n\t}\n}\n\nclass Main\n{\n\tpublic static void main(String st[])\n\t{\n\t\tCurrent c=new Current();\n\t\t\n\t\tSystem.out.println("Current date : "+c.currentDate());\n\t\tSystem.out.println("Current Time : "+c.currentTime());\n\t}\n}",
+"output": "Current date : 19 : 9 : 2025\nCurrent Time : 19 hours 52 minutes 7 seconds"
+},
+{
+"id": 9,
+"title": "9. Write a Java method to find all twin prime numbers less than 100.",
+"code": "class Prime\n{\n\tint isPrime(int x)\n\t{\n\t\tfor(int j=2;j<=x/2;j++)\n\t\t{\n\t\t\tif(x%j==0)\n\t\t\t{\n\t\t\t\treturn 0;\n\t\t\t}\n\t\t}\n\t\treturn x;\n\t}\n\tvoid twinPrime()\n\t{\n\t\tfor(int i=2;i<=100;i++)\n\t\t{\n\t\t\tif(isPrime(i)!=0)\n\t\t\t{\n\t\t\t\tif(isPrime(i+2)!=0)\n\t\t\t\t{\n\t\t\t\t\tSystem.out.println("("+i+" , "+(i+2)+")");\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\n\nclass Main\n{\n\tpublic static void main(String st[])\n\t{\n\t\tPrime p=new Prime();\n\t\tSystem.out.println("All twin prime number between 1 to 100 : ");\n\t\tp.twinPrime();\n\t}\n}",
+"output": "All twin prime number between 1 to 100 :\n(3 , 5)\n(5 , 7)\n(11 , 13)\n(17 , 19)\n(29 , 31)\n(41 , 43)\n(59 , 61)\n(71 , 73)"
+},
+{
+"id": 10,
+"title": "10. Write a Java method to count the number of digits in an integer with the value 2. The integer may be assumed to be non-negative.",
+"code": "class Count\n{\n\tint count2(String s)\n\t{\n\t\tint c=0;\n\t\tfor(int i=0;i<s.length();i++)\n\t\t{\n\t\t\tif(s.charAt(i)=='2')\n\t\t\t{\n\t\t\t\tc++;\n\t\t\t}\n\t\t}\n\t\treturn c;\n\t}\n}\n\nclass Main\n{\n\tpublic static void main(String st[]) throws java.io.IOException\n\t{\n\t\tString s;\n\t\tint num;\n\t\t\n\t\tjava.io.InputStreamReader isr=new java.io.InputStreamReader(System.in);\n\t\tjava.io.BufferedReader br=new java.io.BufferedReader(isr);\n\t\t\n\t\tSystem.out.print("Enter a number : ");\n\t\ts=br.readLine();\n\t\t\n\t\ttry\n\t\t{\n\t\t\tnum=Integer.parseInt(s);\n\t\t\t\n\t\t\tCount c=new Count();\n\t\t\tSystem.out.println("Total number of digit '2' in given integer : "+c.count2(s));\n\t\t}\n\t\tcatch(NumberFormatException e)\n\t\t{\n\t\t\tSystem.out.println(e);\n\t\t}\n\t}\n}",
+"output": "Enter a number : 123422\nTotal number of digit '2' in given integer : 3"
+},
+{
+"id": 11,
+"title": "11. Write a Java method that accepts three integers and checks whether they are consecutive or not. Returns true or false.",
+"code": "class Check\n{\n\tboolean consecutive(int x,int y,int z)\n\t{\n\t\tif(x+1==y)\n\t\t{\n\t\t\tif(y+1==z)\n\t\t\t{\n\t\t\t\treturn true;\n\t\t\t}\n\t\t\treturn false;\n\t\t}\n\t\treturn false;\n\t}\n}\n\nclass Main\n{\n\tpublic static void main(String st[]) throws java.io.IOException\n\t{\n\t\tString s;\n\t\tint x,y,z;\n\t\tboolean res;\n\t\t\n\t\tCheck c=new Check();\n\t\t\n\t\tjava.io.InputStreamReader isr=new java.io.InputStreamReader(System.in);\n\t\tjava.io.BufferedReader br=new java.io.BufferedReader(isr);\n\t\t\n\t\ttry\n\t\t{\n\t\t\tSystem.out.print("Enter first number : ");\n\t\t\ts=br.readLine();\n\t\t\tx=Integer.parseInt(s);\n\t\t\t\n\t\t\tSystem.out.print("Enter second number : ");\n\t\t\ts=br.readLine();\n\t\t\ty=Integer.parseInt(s);\n\t\t\t\n\t\t\tSystem.out.print("Enter third number : ");\n\t\t\ts=br.readLine();\n\t\t\tz=Integer.parseInt(s);\n\t\t\t\n\t\t\tres=c.consecutive(x,y,z);\n\t\t\t\n\t\t\tif(res==true)\n\t\t\t{\n\t\t\t\tSystem.out.println("Numbers are consecutive");\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tSystem.out.println("Number are not consecutive");\n\t\t\t}\n\t\t}\n\t\tcatch(NumberFormatException e)\n\t\t{\n\t\t\tSystem.out.println(e);\n\t\t}\n\t}\n}",
+"output": "Enter first number : 4\nEnter second number : 5\nEnter third number : 6\nNumbers are consecutive"
+},
+{
+"id": 12,
+"title": "12. Write a Java method that accepts three integers and returns true if one is the middle point between the other two integers, otherwise false",
+"code": "class Check\n{\n\tboolean middle(int x,int y,int z)\n\t{\n\t\tif(((x+y)/2==z) || ((x+z)/2==y) || ((z+y)/2==x))\n\t\t{\n\t\t\treturn true;\n\t\t}\n\t\treturn false;\n\t}\n}\n\nclass Main\n{\n\tpublic static void main(String st[]) throws java.io.IOException\n\t{\n\t\tString s;\n\t\tint x,y,z;\n\t\tboolean res;\n\t\t\n\t\tCheck c=new Check();\n\t\t\n\t\tjava.io.InputStreamReader isr=new java.io.InputStreamReader(System.in);\n\t\tjava.io.BufferedReader br=new java.io.BufferedReader(isr);\n\t\t\n\t\ttry\n\t\t{\n\t\t\tSystem.out.print("Enter first number : ");\n\t\t\ts=br.readLine();\n\t\t\tx=Integer.parseInt(s);\n\t\t\t\n\t\t\tSystem.out.print("Enter second number : ");\n\t\t\ts=br.readLine();\n\t\t\ty=Integer.parseInt(s);\n\t\t\t\n\t\t\tSystem.out.print("Enter third number : ");\n\t\t\ts=br.readLine();\n\t\t\tz=Integer.parseInt(s);\n\t\t\t\n\t\t\tres=c.middle(x,y,z);\n\t\t\t\n\t\t\tif(res==true)\n\t\t\t{\n\t\t\t\tSystem.out.println("One number is middle of other 2 integer");\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tSystem.out.println("One number is not middle of other 2 integer");\n\t\t\t}\n\t\t}\n\t\tcatch(NumberFormatException e)\n\t\t{\n\t\t\tSystem.out.println(e);\n\t\t}\n\t}\n}",
+"output": "Enter first number : 6\nEnter second number : 5\nEnter third number : 7\nOne number is middle of other 2 integer"
+},
+{
+"id": 13,
+"title": "13. Write a Java method that checks whether all the characters in a given string are vowels (a, e,i,o,u) or not. Return true if each character in the string is a vowel, otherwise return false.",
+"code": "class Check\n{\n\tboolean checkVowel(String s)\n\t{\n\t\tint x=0;\n\t\tint l=s.length();\n\t\tfor(int i=0;i<l;i++)\n\t\t{\n\t\t\tif(s.charAt(i)=='a' || s.charAt(i)=='A' || s.charAt(i)=='e' || s.charAt(i)=='E' || s.charAt(i)=='i' || s.charAt(i)=='I' || s.charAt(i)=='o' || s.charAt(i)=='O' || s.charAt(i)=='u' || s.charAt(i)=='U')\n\t\t\t{\n\t\t\t\tx++;\n\t\t\t}\n\t\t}\n\t\tif(x==l)\n\t\t{\n\t\t\treturn true;\n\t\t}\n\t\treturn false;\n\t}\n}\n\nclass Main\n{\n\tpublic static void main(String st[]) throws java.io.IOException\n\t{\n\t\tString s;\n\t\tboolean res;\n\t\t\n\t\tjava.io.InputStreamReader isr=new java.io.InputStreamReader(System.in);\n\t\tjava.io.BufferedReader br=new java.io.BufferedReader(isr);\n\t\t\t\t\n\t\tSystem.out.print("Enter a string : ");\n\t\ts=br.readLine();\n\t\t\n\t\tCheck c=new Check();\n\t\tres=c.checkVowel(s);\n\t\t\n\t\tif(res==true)\n\t\t{\n\t\t\tSystem.out.println("String only contain vowels");\n\t\t}\n\t\telse\n\t\t{\n\t\t\tSystem.out.println("String doesn't only contain vowels");\n\t\t}\n\t}\n}",
+"output": "Enter a string : aeiou\nString only contain vowels"
+}
+]
